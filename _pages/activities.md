@@ -221,7 +221,10 @@ horizontal: false
     { name: "奥德赛", type: "电影票", date: "2026-08-09", location: "深圳", members: ["春露"] },
     { name: "欢迎来龙餐馆", type: "电影票", date: "2026-08-15", location: "深圳", members: ["媛媛"] },
     { name: "神探之痕迹", type: "电影票", date: "2026-10-01", location: "深圳", members: ["媛媛"] },
-    { name: "", type: "", date: "2026-11-01", location: "", members: [""] }
+    { name: "重生2", type: "电影票", date: "2026-10-11", location: "深圳", members: ["媛媛"] },
+    { name: "西涌2号海滩", type: "旅游景点门票", date: "2026-10-24", location: "深圳", members: ["春露", "成哥", "伊凝"] },
+    { name: "复仇者联盟5", type: "电影票", date: "2026-12-20", location: "深圳", members: ["媛媛"] },
+    { name: "", type: "", date: "2027-02-01", location: "", members: [""] }
   ];
 
   // 统计函数
@@ -447,7 +450,7 @@ horizontal: false
   function dataFormatter(obj) {
     var pList = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May.', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
     var temp;
-    for (var year = 2023; year <= 2026; year++) {
+    for (var year = 2023; year <= 2027; year++) {
       var max = 0;
       var sum = 0;
       temp = obj[year];
@@ -465,31 +468,36 @@ horizontal: false
     return obj;
   }
   dataSports.dataBasketball = dataFormatter({
-      2026: [5, 1, 3, 4, 3, 5, 5, 3, 7, 0, 0, 0],
+      2027: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      2026: [5, 1, 3, 4, 3, 5, 5, 3, 7, 6, 8, 7],
       2025: [0, 0, 8, 4, 10, 7, 9, 6, 2, 6, 5, 5],
       2024: [4, 1, 5, 6, 7, 5, 6, 1, 5, 3, 8, 3],
       2023: [0, 3, 2, 7, 7, 0, 6, 3, 3, 2, 5, 3]
   });
   dataSports.dataSwimming = dataFormatter({
+      2027: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       2026: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       2025: [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
       2024: [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1],
       2023: [0, 4, 5, 5, 4, 0, 0, 0, 2, 3, 1, 2]
   });
   dataSports.dataFit = dataFormatter({
-      2026: [0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0],
+      2027: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      2026: [0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 1],
       2025: [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       2024: [0, 2, 9, 0, 6, 1, 9, 6, 7, 6, 10, 9],
       2023: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   });
   dataSports.dataBadminton = dataFormatter({
-      2026: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      2027: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      2026: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
       2025: [0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0],
       2024: [6, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0],
       2023: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   });
   dataSports.dataTennis = dataFormatter({
-      2026: [2, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+      2027: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      2026: [2, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0],
       2025: [0, 0, 0, 0, 0, 0, 0, 4, 6, 3, 5, 3],
       2024: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       2023: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -529,7 +537,8 @@ horizontal: false
             symbol: 'diamond',
             symbolSize: 18
           },
-          '2026-01-01'
+          '2026-01-01',
+          '2027-01-01'
         ],
         label: {
           formatter: function (s) {
@@ -692,6 +701,25 @@ horizontal: false
             ]
           }
         ]
+      },
+      {
+        title: { text: "Ze Zhang's Sports in 2027" },
+        series: [
+          { data: dataSports.dataBasketball['2027'] },
+          { data: dataSports.dataSwimming['2027'] },
+          { data: dataSports.dataFit['2027'] },
+          { data: dataSports.dataBadminton['2027'] },
+          { data: dataSports.dataTennis['2027'] },
+          {
+            data: [
+              { name: 'Basketball 🏀', value: dataSports.dataBasketball['2027sum'] },
+              { name: 'Swimming 🏊', value: dataSports.dataSwimming['2027sum'] },
+              { name: 'Fit 💪', value: dataSports.dataFit['2027sum'] },
+              { name: 'Badminton 🏸', value: dataSports.dataBadminton['2027sum'] },
+              { name: 'Tennis 🎾', value: dataSports.dataTennis['2027sum'] }
+            ]
+          }
+        ]
       }
     ]
   };
@@ -745,8 +773,14 @@ horizontal: false
       '5月': { '宁晋': 3, '石家庄': 1, '深圳': 27 },
       '6月': { '深圳': 20, '北京': 2, '杭州': 8 },
       '7月': { '深圳': 31 },
-      '8月': { '深圳': 29, '广州': 1 },
-      '9月': { '深圳': 24.5, '郑州': 0.5, '开封': 2, '宁晋': 2.5, '邯郸': 0.5 }
+      '8月': { '深圳': 30, '广州': 1 },
+      '9月': { '深圳': 24.5, '郑州': 0.5, '开封': 2, '宁晋': 2.5, '邯郸': 0.5 },
+      '10月': { '深圳': 31 },
+      '11月': { '深圳': 28.5, '广州': 1.5 },
+      '12月': { '深圳': 31 }
+    },
+    '2027': {
+       '1月': { '深圳': 0 }
     }
   };
 
